@@ -129,11 +129,9 @@ The speed law is due to Sepp\"al\"ainen \cite{seppalainen}.
 For this geometry, Penrose \cite[Theorem 2.2]{penrose}
 proved a logarithmic variance lower bound and Sudijono
 \cite[Theorem 1.1]{sudijono} a linear upper bound.
-The strategy below draws on recent first-passage arguments,
-in particular \cite{oaishape,ab,planarFPP,landscapeFPP,meanFPP},
-and working manuscripts on square last passage
-\cite{squarepower,squareupper,squarerelative,squaregeometry,squarestationary,squarerigidity}.
-We give the adaptations to Poisson clocks here. We use the
+We adapt arguments from first-passage percolation
+\cite{oaishape,ab,planarFPP,landscapeFPP,meanFPP} to the
+Poisson clock model. We use the
 directed landscape and its known integrable approximations
 \cite{dov,dv}, the flat maximum identity \cite{cqr}, and
 for the joint limit the characterization in \cite{dz}.
@@ -439,8 +437,14 @@ $V$ on the reachable states, the drift of $B+V(d)/Q$ is
 A lower bound on this drift also bounds $v$ from below by integration
 and division by $t$, since $V$ is bounded and $\mathbb E M_t/t\to v$.
 
-Here are the complete integer recursions for verification. Close the
-initial singleton state under the $W$ updates. For $V_0=0$, set
+To reproduce the table, start with $(0,D+1,\ldots,D+1)$ and apply
+all $W$ updates to each new representative. For the update at $i$,
+put $r=d_i$. If $r=D+1$, the state stays fixed.
+Otherwise replace each $d_{i\pm1}$ by
+$\min(d_{i\pm1},r)$ and set $d_i=r-1$. If $r=0$, add one to
+every entry, capping each at $D+1$. Take the representative of
+the result and record the transition, retaining multiplicities.
+Once no new states appear, start with $V_0=0$ and iterate
 \[
     A_j(d)=Q R(d)+\sum_{i=0}^{W-1}V_j(U_i d),\qquad
     V_{j+1}(d)=\lfloor A_j(d)/W\rfloor .
@@ -453,11 +457,8 @@ The table uses $V_{n-1}$ in the drift inequality.
  14&4&275&511958&2004877
 \end{array}
 \]
-Both rows can be checked by \texttt{research/checks/folded\_speed.py}
-with the \texttt{--large} option or the companion C++ program.
-The first row alone uses the default Python invocation. Integer
-rounding is used only to choose $V$ and introduces no error in the
-drift inequality.
+Integer rounding is used only to choose $V$ and introduces no
+error in the drift inequality.
 \end{proof}
 \section{A strict gap at the edge of the reachable cone}
 \label{sec:edge}
@@ -1226,12 +1227,10 @@ on this last quantity as $\Lambda$ or the set size grows will be used.
 \label{sec:road-system}
 
 The method of local paths, or roads, comes from \cite[Part II]{oaishape}.
-We follow the directed comparison argument of the working draft
-\cite{squarepower}. We give the argument for the present networks,
-since the hypotheses of a theorem about i.i.d.\ rewards on vertices of
-the square do not cover a clock at a departure site, nor the singular
-limit as the time mesh goes to zero. In particular there is no common
-upper bound on the speed of an edge in physical units.
+Here a clock at the departure site determines the available steps.
+We need a comparison that remains uniform as the time mesh tends
+to zero, since the speed of a single edge in physical units has
+no common upper bound.
 
 \newcommand{\rb}{\mathfrak b}
 \newcommand{\ct}{c_0}
@@ -3364,10 +3363,9 @@ enough. The estimates are uniform over the second-scale input pairs.
 \section{A path rule using short replacements}\label{sec:replace}
 
 We now prove Proposition~\ref{prop:sharp} from the estimates on
-crossings. This replacement step follows \cite[Section 15]{oaishape}
-and the directed construction of \cite{squarepower}. We cannot
-assume that the positive period charges divided by $\beta_m$ are
-uniformly integrable.
+crossings. We adapt the replacement step of \cite[Section 15]{oaishape}
+to directed paths. We cannot assume that the positive period charges
+divided by $\beta_m$ are uniformly integrable.
 
 \subsection{Two independent paths}
 
@@ -3704,12 +3702,11 @@ then compare fluctuations across independent slabs
 under a hypothesis on the growth of the scale.
 The argument uses interior
 differentiability from Theorem~\ref{thm:no-corner} and the strict
-frontier gap from Proposition~\ref{prop:edge-gap}. The strategy of
-using pressure to set the cost scale, finding regular widths, averaging
-over translates and decreasing the amplitude at selected scales comes
-from the working manuscript \cite{squareupper}.
-We give the argument for Poisson clocks here. Two difficulties are
-specific to random reachability. An absent ring can disconnect two
+frontier gap from Proposition~\ref{prop:edge-gap}. We use pressure
+to set the cost scale, find regular widths and average over
+translates to decrease the amplitude at selected scales.
+
+Random reachability presents two difficulties. An absent ring can disconnect two
 endpoints, and an optimizer can use arbitrarily many rings in one time
 interval. We handle the first issue by allowing a penalized starting
 site in a barrier argument and proving a velocity bound on every
@@ -5440,10 +5437,9 @@ For either \(X_t=M_t\) or \(X_t=L_{0,t}(0,0)\), \(t\ge1\),
 The flat one-point law is the law of the first of these variables.
 \end{theorem}
 
-The strategy of the proof comes from \cite{squarerelative}.
-We use that manuscript's envelope of pressure scales, comparison by
-allowing additional time, and argument at an almost constant angular
-width. We work directly in the
+We construct an envelope of pressure scales, compare paths by
+allowing additional time and study intervals of scales on which
+the angular width is nearly constant. We work directly in the
 Poisson graph except for the comparison of road prices. There a
 polynomial range of scales at a time suffices, allowing a penalty
 large enough to suppress artificial jumps and small enough for
@@ -6861,9 +6857,8 @@ conditions.
 
 We continue to use the amplitudes and widths of \clcr{env}.
 By Theorem~\ref{thm:cr}, \(a_t\asymp\beta(t)\), and
-\(W_t\asymp t w(\beta(t)/t)\). This section adapts the approach
-of \cite{squaregeometry} to the Poisson passage field.
-The comparison estimate must distinguish truly feasible endpoints
+\(W_t\asymp t w(\beta(t)/t)\).
+In the Poisson graph the comparison estimate must distinguish feasible endpoints
 from the truncated values used for moment calculations.
 It will be useful to have a lower bound valid even above velocity
 one, and to control arbitrary starting and ending times with no
@@ -7536,9 +7531,9 @@ system of reversed clocks. In this section $A_t=\beta(t)$,
 $w_t=w(A_t/t)$ and $W_t=tw_t$ for $t\ge1$. The main point of
 the section is to obtain quantitative control of the equilibrium
 profile using only estimates for the kernel and the flat height.
-We adapt the argument on successive time intervals
-in \cite{squarestationary}. To prove nondegeneracy we will use
-the flat mean deficit at spatial translates.
+We apply these estimates on successive time intervals.
+To prove nondegeneracy we use the flat mean deficit at spatial
+translates.
 
 \subsection{Scale and kernel estimates used below}
 
@@ -12312,13 +12307,11 @@ We now derive the consequences of the spatial test
 supplies this hypothesis for the deposition model.
 The distinction between the law in standard deviation units
 and its normalization by a fixed power is important here.
-The main comparison argument, using the effect of a jump in drift
-and then moving a gap between two observations, is due to the
-working manuscript \cite{squarerigidity}. We give the details needed
-for the clock model. We use a direct lower estimate on the second
-response to drift and an average over translates of one test
-function. In particular we need no estimate on the density of a
-maximizing position.
+We first compare the effects of a jump in drift and then move
+a gap between two observations. A direct lower bound on the
+second response to drift and an average over translates of one
+test function let us avoid estimating the density of a maximizing
+position.
 
 \begin{theorem}[Flat law in standard deviation units]\label{thm:conditional-goe}
 Suppose \eqref{eq:sep-test} holds. Write $\xi_1$ for a variable
@@ -14021,19 +14014,19 @@ Preprint (2026). \arxiv{2610.42124}.
 \bibitem{planarFPP} FPP-fluctuations project.
 \emph{Fluctuations and curvature in planar first-passage percolation}.
 Research manuscript, archive 20261213T145302Z (December 2026).
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Source in the project archive}.
+\href{https://raw.githubusercontent.com/scottnarmstrong/FPP-fluctuations/main/research/archive/20261213T145302Z/planar.tex}{Source in the project archive}.
 See also the
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T213238Z/planar.tex}{revision of 13 December at 21:32 UTC}
+\href{https://raw.githubusercontent.com/scottnarmstrong/FPP-fluctuations/main/research/archive/20261213T213238Z/planar.tex}{revision of 13 December at 21:32 UTC}
 for the exchange argument.
 The project credits the derivation to Astra 6.3.
 \bibitem{landscapeFPP} FPP-fluctuations project.
 \emph{From planar first-passage percolation to the directed landscape}.
 Research manuscript, archive 20261213T175129Z (December 2026).
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex}{Source in the project archive}.
+\href{https://raw.githubusercontent.com/scottnarmstrong/FPP-fluctuations/main/research/archive/20261213T175129Z/landscape.tex}{Source in the project archive}.
 \bibitem{meanFPP} FPP-fluctuations project.
 \emph{A conditional mean test for the directed landscape}.
 Research manuscript, archive 20261213T190401Z (December 2026).
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T190401Z/mean.tex}{Source in the project archive}.
+\href{https://raw.githubusercontent.com/scottnarmstrong/FPP-fluctuations/main/research/archive/20261213T190401Z/mean.tex}{Source in the project archive}.
 \bibitem{br} M. Bena\"im and R. Rossignol.
 Exponential concentration for first passage percolation through
 modified Poincar\'e inequalities.
@@ -14046,6 +14039,7 @@ Preprint (2026). \arxiv{2611.24341}.
 \href{https://doi.org/10.2307/3213860}{Inequalities with applications
 to percolation and reliability}.
 \emph{J. Appl. Probab.} \textbf{22} (1985), 556--569.
+\href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{Full text}.
 \bibitem{cqr} I. Corwin, J. Quastel and D. Remenik.
 Continuum statistics of the Airy$_2$ process. \arxiv{1106.2717}.
 \bibitem{dov} D. Dauvergne, J. Ortmann and B. Vir\'ag.
@@ -14071,25 +14065,6 @@ Growth and roughness of the interface for ballistic deposition.
 Strong law of large numbers for the interface in ballistic deposition.
 \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{36} (2000),
 691--736. \arxiv{math/9906193}.
-\bibitem{squarepower} \emph{A polynomial lower bound for fluctuations of
-directed last-passage percolation on the square}.
-Local working manuscript, version consulted December 13, 2026.
-Source identifier (SHA-256 prefix) \texttt{62d57c412f1c83f1}.
-\bibitem{squareupper} \emph{A power upper bound on fluctuations of
-directed last-passage percolation on the square}.
-Local working manuscript, SHA-256 prefix \texttt{075914e65f74a466}.
-\bibitem{squarerelative} \emph{Comparing fluctuation scales on the
-full square in directed last-passage percolation}.
-Local working manuscript, SHA-256 prefix \texttt{6780a27372e015a4}.
-\bibitem{squaregeometry} \emph{Path geometry, subsequential limits,
-and noise sensitivity for last passage on the square}.
-Local working manuscript, SHA-256 prefix \texttt{de0108fa4f83fbc7}.
-\bibitem{squarestationary} \emph{The diagonal stationary profile for
-bounded vertex weights}. Local working manuscript, SHA-256 prefix
-\texttt{e69dfd4273f7e205}.
-\bibitem{squarerigidity} \emph{Identifying a square last-passage
-limit from a single Brownian stationary profile}.
-Local working manuscript, SHA-256 prefix \texttt{571d201db3e853f9}.
 \bibitem{sudijono} T. Sudijono.
 A linear variance bound for ballistic deposition. Preprint (2026).
 \arxiv{2609.24056}.
