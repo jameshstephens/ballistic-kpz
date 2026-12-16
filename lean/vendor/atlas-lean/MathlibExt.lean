@@ -1,0 +1,4 @@
+module
+
+public import MathlibExt.Probability.StrassenCoupling
+public import MathlibExt.Probability.SkorokhodRepresentation

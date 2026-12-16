@@ -1,0 +1,57 @@
+name = "ballistic-kpz"
+version = "0.1.0"
+defaultTargets = ["KPZ"]
+
+[[lean_lib]]
+name = "KPZ"
+
+[[lean_lib]]
+name = "RMTFoundations"
+srcDir = "vendor/rmt-foundations"
+weakLeanArgs = ["-j2"]
+leanOptions = { maxHeartbeats = 1000000 }
+
+[[lean_lib]]
+name = "KPZDirectedLandscape"
+srcDir = "vendor/kpz-directed-landscape"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "CurvatureVariance"
+srcDir = "vendor/fpp-variance"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "MathlibExt"
+srcDir = "vendor/atlas-lean"
+weakLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "ProbabilityBasics"
+srcDir = "vendor/lpp"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Martin2004"
+srcDir = "vendor/lpp"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "vendor/formal-papers"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/tau-ceti"
+weakLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
